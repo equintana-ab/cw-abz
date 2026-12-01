@@ -1,0 +1,155 @@
+/* <style> */
+/* ---------- WRAPPER ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  font-family: "Poppins", Helvetica, Arial, sans-serif;
+}
+.campaign-hero-wrapper {
+  position: relative;
+  /* max-width: 1400px; */
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* ---------- FIXED BACKGROUND (CSS only, no image) ---------- */
+.hero-fixed-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #040716; /* fallback while the image loads */
+  background-image: url(./assets/cw-bg.png);
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+}
+
+/* ---------- HERO CONTAINER (everything positions inside this) ---------- */
+.campaign-hero-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 10 / 9; /* TUNE HERE: hero height on mobile */
+  overflow: clip; /* assets can bleed off the edges */
+}
+
+.hero-asset {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* title */
+.campaign-hero-container .campaign-hero-title {
+  position: absolute;
+  z-index: 2;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  /* max-width: 460px; */
+  height: auto;
+}
+
+/* ---------- MOBILE POSITIONS (percent of hero) — TUNE HERE ---------- */
+.hero-top-left {
+  top: 0;
+  left: 0;
+  width: 18%;
+}
+.hero-top-right {
+  top: 0;
+  right: 0;
+  width: 25%;
+}
+.hero-tree {
+  bottom: 5%;
+  left: -9%;
+  width: 26%;
+}
+.hero-star {
+  bottom: 23%;
+  left: 24%;
+  width: 11%;
+}
+.hero-candy {
+  bottom: 14%;
+  left: 58%;
+  width: 8%;
+}
+.hero-snowman {
+  bottom: 4%;
+  right: -7%;
+  width: 38%;
+}
+
+/* ---------- CURVE (full width, overlaps the bottom of the hero) ---------- */
+.hero-curve {
+  position: relative;
+  z-index: 3; /* above the tree/snowman so they tuck behind it */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: auto;
+  display: block;
+  margin-top: -14vw; /* TUNE HERE: how much the curve overlaps the hero */
+}
+
+/* ---------- DESKTOP ---------- */
+@media (width > 850px) {
+  .campaign-hero-container {
+    aspect-ratio: 1200 / 480; /* TUNE HERE: hero height on desktop */
+  }
+  .campaign-hero-container .campaign-hero-title {
+    top: 0;
+    width: 60%;
+    /* max-width: 460px; */
+  }
+  .hero-top-left {
+    width: 18%;
+  }
+  .hero-top-right {
+    width: 11%;
+  }
+  .hero-tree {
+    bottom: 0;
+    left: -4%;
+    width: 13%;
+  }
+  .hero-star {
+    bottom: 23%;
+    left: 17%;
+    width: 7%;
+  }
+  .hero-candy {
+    bottom: 10%;
+    left: 70%;
+    width: 5%;
+  }
+  .hero-snowman {
+    bottom: -10%;
+    right: -8%;
+    width: 32%;
+  }
+  .hero-curve {
+    margin-top: -6vw;
+  }
+}
+
+/* =====================================================================
+  PAGE-WIDE BACKGROUND (needed because each Magento section is separate)
+  The fixed bg only shows if the wrappers around this hero AND the product
+  sections below are transparent. Find the white wrapper classes in DevTools
+  and list them here, scoped to this page so nothing else changes.
+  Replace .cms-christmas-wrapped with this page's body class.
+====================================================================== */
+/*
+body.cms-christmas-wrapped,
+body.cms-christmas-wrapped #root,
+body.cms-christmas-wrapped .YOUR-PAGE-WRAPPER-CLASS,
+body.cms-christmas-wrapped .YOUR-PRODUCT-SECTION-CLASS {
+  background: transparent !important;
+}
+*/
+/* </style> */

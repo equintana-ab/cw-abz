@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Christmas Wrapped ABZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Press+Start+2P&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="campaign-hero-wrapper">
+      <!-- fixed dotted background: stays still while the page scrolls -->
+      <div class="hero-fixed-bg" aria-hidden="true"></div>
+
+      <div class="campaign-hero-container">
+        <!-- corners -->
+        <img class="hero-asset hero-top-left" src="./assets/CHECKERD.png" alt="Checkered" />
+        <img class="hero-asset hero-top-right" src="./assets/Left-candy-line.png" alt="Left Candy Line" />
+
+        <!-- center title (Christmas Wrapped + hat + by: abz) -->
+        <img class="campaign-hero-title" src="./assets/title-cw.png" alt="Christmas Wrapped by abz" />
+
+        <!-- bottom assets -->
+        <img class="hero-asset hero-tree" src="./assets/tree.png" alt="Tree" />
+        <img class="hero-asset hero-star" src="./assets/watashiwaaa-staarrr.png" alt="Star" />
+        <img class="hero-asset hero-candy" src="./assets/candy.png" alt="Candy" />
+        <img class="hero-asset hero-snowman" src="./assets/snowman.png" alt="Snowman" />
+      </div>
+
+      <!-- curve + "The Most Wanted / NOW FOR LESS!" (one image) -->
+      <picture>
+        <source media="(min-width: 851px)" srcset="./assets/curve-with-text.png" />
+        <img class="hero-curve" src="./assets/curve-with-text-mobile.png" alt="The Most Wanted - Now for less!" />
+      </picture>
+    </main>
+    <!-- type="text/simi-script" -->
+    <!-- <script>
+      (function () {
+        "use strict";
+
+        // Clear any previous timer from an earlier script run (AJAX re-injection)
+        if (window.campaignPageTimer) {
+          clearInterval(window.campaignPageTimer);
+        }
+
+        const timerEl = document.querySelector(".timer");
+        if (!timerEl) return; // element not in DOM yet/anymore — bail safely
+
+        const target = timerEl.dataset.target;
+        const targetDate = new Date(target);
+
+        function updateTimer() {
+          const now = new Date().getTime();
+          const distance = targetDate - now;
+
+          if (distance <= 0) {
+            document.getElementById("days").innerText = "00";
+            document.getElementById("hours").innerText = "00";
+            document.getElementById("mins").innerText = "00";
+            document.getElementById("secs").innerText = "00";
+            clearInterval(window.campaignPageTimer);
+            return;
+          }
+
+          const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+          const secs = Math.floor((distance % (1000 * 60)) / 1000);
+
+          document.getElementById("days").innerText = days.toString().padStart(2, "0");
+          document.getElementById("hours").innerText = hours.toString().padStart(2, "0");
+          document.getElementById("mins").innerText = mins.toString().padStart(2, "0");
+          document.getElementById("secs").innerText = secs.toString().padStart(2, "0");
+        }
+
+        window.campaignPageTimer = setInterval(updateTimer, 1000);
+        updateTimer();
+      })();
+    </script> -->
+  </body>
+</html>
