@@ -10,11 +10,13 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Press+Start+2P&display=swap"
       rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="star.css" />
   </head>
   <body>
     <main class="campaign-hero-wrapper">
       <!-- fixed dotted background: stays still while the page scrolls -->
       <div class="hero-fixed-bg" aria-hidden="true"></div>
+      <div class="hero-fixed-stars" aria-hidden="true"></div>
 
       <div class="campaign-hero-container">
         <!-- corners -->
@@ -37,6 +39,12 @@
         <img class="hero-curve" src="./assets/curve-with-text-mobile.png" alt="The Most Wanted - Now for less!" />
       </picture>
     </main>
+
+    <picture>
+      <source media="(min-width: 851px)" srcset="./assets/curve-with-text-2.png" />
+      <img class="hero-curve" src="./assets/curve-with-text-2-mobile.png" alt="The Most Wanted - Now for less!" />
+    </picture>
+
     <!-- type="text/simi-script" -->
     <!-- <script>
       (function () {
@@ -81,5 +89,44 @@
         updateTimer();
       })();
     </script> -->
+    <script>
+      (function () {
+        "use strict";
+        var layer = document.querySelector(".hero-fixed-stars");
+        if (!layer || layer.dataset.ready) return;
+        layer.dataset.ready = "1";
+
+        var COLORS = ["#FFFFE0", "#D4FF3D", "#66E8FF"]; // lime, cyan
+        var MIN = 10,
+          MAX = 20; // fewest / most stars
+        var SPACE = 90000; // screen px per star: BIGGER = FEWER stars
+        var vw = window.innerWidth,
+          vh = window.innerHeight;
+        var count = Math.max(MIN, Math.min(MAX, Math.round((vw * vh) / SPACE)));
+
+        // split the screen into an exact grid, one star per cell (random cells, random offset) = evenly spread
+        var cols = Math.max(1, Math.round(Math.sqrt((count * vw) / vh)));
+        var rows = Math.ceil(count / cols),
+          cells = [];
+        for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) cells.push([c, r]);
+        cells.sort(function () {
+          return Math.random() - 0.5;
+        });
+
+        cells.slice(0, count).forEach(function (p) {
+          var x = ((p[0] + Math.random()) / cols) * 100;
+          var y = ((p[1] + Math.random()) / rows) * 100;
+          var el = document.createElement("span");
+          el.className = "star";
+          el.style.left = x + "%";
+          el.style.top = y + "%";
+          el.style.setProperty("--s", (5 + Math.pow(Math.random(), 2) * 18).toFixed(1) + "px"); // mostly small, a few big (5–23px)
+          el.style.setProperty("--c", COLORS[Math.random() < 0.5 ? 0 : 1]);
+          el.style.setProperty("--d", (2.5 + Math.random() * 4).toFixed(2) + "s"); // speed
+          el.style.setProperty("--t", (-Math.random() * 6).toFixed(2) + "s"); // start offset
+          layer.appendChild(el);
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -1,0 +1,54 @@
+/* <style> */
+.hero-fixed-stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1; /* same level as .hero-fixed-bg, later in DOM = paints on top of it */
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-fixed-stars .star {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  color: var(--c);
+  transform: translate(-50%, -50%);
+  opacity: 0.35;
+  will-change: opacity, transform;
+  animation: star-twinkle var(--d) ease-in-out infinite;
+  animation-delay: var(--t);
+}
+/* 4-point sparkle */
+.hero-fixed-stars .star::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+}
+/* soft glow */
+.hero-fixed-stars .star::after {
+  content: "";
+  position: absolute;
+  inset: -90%;
+  border-radius: 50%;
+  background: radial-gradient(circle, currentColor 0%, transparent 65%);
+  opacity: 0.45;
+}
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-fixed-stars .star {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+/* </style> */
